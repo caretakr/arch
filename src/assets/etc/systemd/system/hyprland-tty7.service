@@ -1,0 +1,20 @@
+[Unit]
+Description=Hyprland session on tty7
+Documentation=https://github.com/caretakr/dotfiles
+Conflicts=getty@tty7.service
+After=systemd-user-sessions.service
+OnFailure=getty@tty7.service
+OnFailureJobMode=replace-irreversibly
+
+[Service]
+User=caretakr
+PAMName=login
+TTYPath=/dev/tty7
+StandardInput=tty-fail
+Environment=XDG_SEAT=seat0 XDG_VTNR=7 XDG_SESSION_TYPE=wayland
+ExecStartPre=+/usr/bin/chvt 7
+ExecStart=/usr/bin/systemctl --user start hyprland.service --wait
+Restart=no
+
+[Install]
+WantedBy=multi-user.target
