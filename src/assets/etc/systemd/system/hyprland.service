@@ -1,7 +1,7 @@
 [Unit]
-Description=Hyprland session on tty7
+Description=Hyprland session on tty1
 Documentation=https://github.com/caretakr/dotfiles
-Conflicts=getty@tty7.service
+Conflicts=getty@tty1.service
 After=systemd-user-sessions.service
 OnFailure=getty@tty7.service
 OnFailureJobMode=replace-irreversibly
@@ -9,10 +9,10 @@ OnFailureJobMode=replace-irreversibly
 [Service]
 User=caretakr
 PAMName=login
-TTYPath=/dev/tty7
+TTYPath=/dev/tty1
 StandardInput=tty-fail
-Environment=XDG_SEAT=seat0 XDG_VTNR=7 XDG_SESSION_TYPE=wayland
-ExecStartPre=+/usr/bin/chvt 7
+Environment=XDG_SEAT=seat0 XDG_VTNR=1 XDG_SESSION_TYPE=wayland
+ExecStartPre=+/usr/bin/chvt 1
 ExecStart=/usr/bin/systemctl --user start hyprland.service --wait
 Restart=no
 
